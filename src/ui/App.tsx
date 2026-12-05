@@ -3,7 +3,7 @@ import * as domain from "../domain/ledger";
 import { useWorkspace } from "../application/useWorkspace";
 import { money } from "./money";
 export function App() {
-  const { entries, set, term, search, visible, sum } = useWorkspace();
+  const { entries, set, term, search, visible } = useWorkspace();
   return (
     <>
       <header>
@@ -17,7 +17,7 @@ export function App() {
         ].map((list, i) => (
           <article key={i}>
             <small>{["Entradas", "Saídas", "Saldo"][i]}</small>
-            <h2>{sum(list)}</h2>
+            <h2>{money(domain.balance(list) / 100)}</h2>
           </article>
         ))}
       </div>
