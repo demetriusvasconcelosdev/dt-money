@@ -1,9 +1,10 @@
-import React, { useEffect, useState } from "react";
 import * as domain from "../domain/ledger";
-import { useWorkspace } from "../application/useWorkspace";
+import { useWorkspace } from "./useWorkspace";
 import { money } from "./money";
+import { browserStorage } from "../infrastructure/browserStorage";
 export function App() {
-  const { entries, set, term, search, visible } = useWorkspace();
+  const { record, remove, term, search, visible } =
+    useWorkspace(browserStorage);
   return (
     <>
       <header>
@@ -25,18 +26,12 @@ export function App() {
         onSubmit={(e) => {
           e.preventDefault();
           const f = new FormData(e.currentTarget);
-          set([
-            {
-              name: String(f.get("name")),
-              category: String(f.get("category")),
-              cents: domain.amount(
-                String(f.get("value")),
-                String(f.get("sign")),
-              ),
-              date: new Date().toLocaleDateString("pt-BR"),
-            },
-            ...entries,
-          ]);
+          record({
+            name: String(f.get("name")),
+            category: String(f.get("category")),
+            cents: domain.amount(String(f.get("value")), String(f.get("sign"))),
+            date: new Date().toLocaleDateString("pt-BR"),
+          });
           e.currentTarget.reset();
         }}
       >
@@ -74,9 +69,7 @@ export function App() {
           </small>
           {x.name}
           <b>{money(x.cents / 100)}</b>
-          <button onClick={() => set(entries.filter((v) => v !== x))}>
-            Excluir
-          </button>
+          <button onClick={() => remove(x)}>Excluir</button>
         </article>
       ))}
     </>
