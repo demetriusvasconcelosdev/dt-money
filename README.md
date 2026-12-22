@@ -15,3 +15,17 @@ Transactions are stored in the browser. This study version has no remote backend
 ## Verification
 
 Run `npm test` and `npm run build` with Node 24.18 or newer.
+
+<!-- fluxo -->
+## Fluxo da aplicação
+
+Registre uma entrada de R$ 750,00 na categoria Trabalho. Compare o saldo antes e depois e localize o lançamento pela descrição.
+
+**1. Resumo sem lançamentos**
+
+![Resumo sem lançamentos](docs/fluxo/1.png)
+
+**2. Entrada de Design do site e saldo atualizado**
+
+![Entrada de Design do site e saldo atualizado](docs/fluxo/2.png)
+<!-- /fluxo -->
